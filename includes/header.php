@@ -20,27 +20,32 @@ $body_class = $body_class ?? '';
 <title><?= e($page_title) ?></title>
 <meta name="description" content="<?= e($page_desc) ?>">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0a0a0f">
 <meta property="og:title" content="<?= e($page_title) ?>">
 <meta property="og:description" content="<?= e($page_desc) ?>">
 <meta property="og:type" content="website">
-<link rel="icon" href="data:image/svg+xml,<?= rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#6d28d9"/><text x="50" y="70" font-size="60" text-anchor="middle" fill="#fff" font-family="Georgia,serif">'.substr(SITE_NAME,0,1).'</text></svg>') ?>">
+<link rel="icon" href="data:image/svg+xml,<?= rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#e0489e"/></linearGradient></defs><rect width="100" height="100" rx="24" fill="url(#g)"/><text x="50" y="71" font-size="60" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic">'.substr(SITE_NAME,0,1).'</text></svg>') ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="<?= $base ?>assets/css/style.css">
 <script>
-/* Set theme before paint to avoid a flash of the wrong theme. */
+/* Set theme + js flag before paint to avoid flashes. */
 (function () {
+  var r = document.documentElement;
+  r.classList.add('js');
   try {
     var t = localStorage.getItem('theme');
     if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', t);
+    r.setAttribute('data-theme', t);
   } catch (e) {}
 })();
 </script>
 </head>
 <body class="<?= e($body_class) ?>">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
@@ -49,23 +54,29 @@ $body_class = $body_class ?? '';
       <span class="brand-name"><?= e(SITE_NAME) ?></span>
     </a>
 
-    <nav class="site-nav" aria-label="Primary">
-      <a href="<?= $base ?>index.php">Home</a>
-      <a href="<?= $base ?>index.php#posts">Articles</a>
+    <nav class="site-nav" id="siteNav" aria-label="Primary">
+      <a href="<?= $base ?>index.php"><?= icon('home', 17) ?><span>Home</span></a>
+      <a href="<?= $base ?>index.php#posts"><?= icon('book', 17) ?><span>Articles</span></a>
       <?php if (is_logged_in()): ?>
-        <a href="<?= $base ?>admin/index.php">Dashboard</a>
+        <a href="<?= $base ?>admin/index.php"><?= icon('grid', 17) ?><span>Dashboard</span></a>
       <?php endif; ?>
     </nav>
 
     <div class="header-actions">
       <button class="icon-btn theme-toggle" id="themeToggle" type="button"
               aria-label="Toggle dark mode" title="Toggle theme">
-        <svg class="ic-sun"  viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-        <svg class="ic-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+        <span class="toggle-track">
+          <?= icon('sun', 18, 'ic-sun') ?>
+          <?= icon('moon', 18, 'ic-moon') ?>
+        </span>
       </button>
       <?php if (is_logged_in()): ?>
-        <a class="btn btn-ghost btn-sm" href="<?= $base ?>admin/logout.php">Sign out</a>
+        <a class="btn btn-ghost btn-sm hide-sm" href="<?= $base ?>admin/logout.php"><?= icon('log-out', 16) ?><span>Sign out</span></a>
       <?php endif; ?>
+      <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Menu" aria-expanded="false">
+        <?= icon('menu', 20, 'ic-menu') ?>
+        <?= icon('x', 20, 'ic-close') ?>
+      </button>
     </div>
   </div>
 </header>

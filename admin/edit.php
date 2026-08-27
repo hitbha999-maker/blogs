@@ -109,7 +109,7 @@ require __DIR__ . '/../includes/header.php';
 <section class="container editor-wrap">
   <div class="admin-top">
     <div>
-      <a class="back-link" href="index.php">← Dashboard</a>
+      <a class="back-link" href="index.php"><?= icon('arrow-left', 16) ?> Dashboard</a>
       <h1 class="page-title"><?= $isNew ? 'Write a new post' : 'Edit post' ?></h1>
     </div>
   </div>
@@ -134,19 +134,19 @@ require __DIR__ . '/../includes/header.php';
 
         <div class="field">
           <div class="editor-toolbar" id="toolbar" role="toolbar" aria-label="Formatting">
-            <button type="button" data-cmd="h2"     title="Heading">H</button>
-            <button type="button" data-cmd="bold"   title="Bold"><b>B</b></button>
-            <button type="button" data-cmd="italic" title="Italic"><i>I</i></button>
-            <button type="button" data-cmd="link"   title="Link">🔗</button>
-            <button type="button" data-cmd="quote"  title="Quote">❝</button>
-            <button type="button" data-cmd="ul"     title="Bulleted list">•</button>
-            <button type="button" data-cmd="ol"     title="Numbered list">1.</button>
-            <button type="button" data-cmd="code"   title="Code">&lt;/&gt;</button>
-            <button type="button" data-cmd="hr"     title="Divider">―</button>
+            <button type="button" data-cmd="h2"     title="Heading"><?= icon('heading', 17) ?></button>
+            <button type="button" data-cmd="bold"   title="Bold"><?= icon('bold', 17) ?></button>
+            <button type="button" data-cmd="italic" title="Italic"><?= icon('italic', 17) ?></button>
+            <button type="button" data-cmd="link"   title="Link"><?= icon('link', 17) ?></button>
+            <button type="button" data-cmd="quote"  title="Quote"><?= icon('quote', 17) ?></button>
+            <button type="button" data-cmd="ul"     title="Bulleted list"><?= icon('list', 17) ?></button>
+            <button type="button" data-cmd="ol"     title="Numbered list"><?= icon('list-ol', 17) ?></button>
+            <button type="button" data-cmd="code"   title="Code"><?= icon('code', 17) ?></button>
+            <button type="button" data-cmd="hr"     title="Divider"><?= icon('minus', 17) ?></button>
             <span class="tb-sep"></span>
-            <button type="button" id="insertImage" title="Insert image">🖼 Image</button>
+            <button type="button" id="insertImage" class="tb-text" title="Insert image"><?= icon('image', 16) ?> Image</button>
             <span class="tb-flex"></span>
-            <button type="button" id="previewToggle" class="tb-toggle" aria-pressed="false">Preview</button>
+            <button type="button" id="previewToggle" class="tb-toggle" aria-pressed="false"><?= icon('eye', 16) ?> Preview</button>
           </div>
           <textarea name="content" id="content" class="input-content"
                     placeholder="Tell your story…  You can use the toolbar or write HTML directly."><?= e($form['content']) ?></textarea>
@@ -157,20 +157,20 @@ require __DIR__ . '/../includes/header.php';
 
       <aside class="editor-side">
         <div class="side-card">
-          <h3>Publish</h3>
+          <h3><?= icon('eye', 15) ?> Publish</h3>
           <label class="switch">
             <input type="checkbox" name="published" <?= !empty($form['published']) ? 'checked' : '' ?>>
             <span class="switch-track"><span class="switch-thumb"></span></span>
             <span class="switch-label">Visible on site</span>
           </label>
           <div class="side-actions">
-            <button class="btn btn-primary btn-block" type="submit"><?= $isNew ? 'Publish post' : 'Save changes' ?></button>
+            <button class="btn btn-primary btn-block" type="submit"><?= icon('check', 17) . ' ' . ($isNew ? 'Publish post' : 'Save changes') ?></button>
             <a class="btn btn-ghost btn-block" href="index.php">Cancel</a>
           </div>
         </div>
 
         <div class="side-card">
-          <h3>Cover image</h3>
+          <h3><?= icon('image', 15) ?> Cover image</h3>
           <div class="cover-preview" id="coverPreview">
             <?php if (!empty($form['cover'])): ?>
               <img src="../<?= e($form['cover']) ?>" alt="Cover">
@@ -180,7 +180,7 @@ require __DIR__ . '/../includes/header.php';
           </div>
           <label class="btn btn-ghost btn-block file-btn">
             <input type="file" name="cover" accept="image/*" id="coverInput" hidden>
-            Choose image
+            <?= icon('image', 16) ?> Choose image
           </label>
           <?php if (!empty($form['cover'])): ?>
             <label class="check-remove">
@@ -190,14 +190,14 @@ require __DIR__ . '/../includes/header.php';
         </div>
 
         <div class="side-card">
-          <h3>Tags</h3>
+          <h3><?= icon('tag', 15) ?> Tags</h3>
           <input type="text" name="tags" class="input" placeholder="design, life, notes"
                  value="<?= e($form['tags']) ?>">
           <p class="field-hint">Comma separated. The first tag is shown as the category.</p>
         </div>
 
         <div class="side-card">
-          <h3>Excerpt <span class="opt">(optional)</span></h3>
+          <h3><?= icon('feather', 15) ?> Excerpt <span class="opt">(optional)</span></h3>
           <textarea name="excerpt" class="input" rows="3"
                     placeholder="A short summary for cards & previews."><?= e($form['excerpt']) ?></textarea>
         </div>

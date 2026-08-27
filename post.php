@@ -5,7 +5,6 @@ $base = '';
 $slug = isset($_GET['slug']) ? trim($_GET['slug']) : '';
 $post = $slug !== '' ? get_post($slug) : null;
 
-// Hide unpublished posts from the public (owner may still preview when logged in).
 if ($post && empty($post['published']) && !is_logged_in()) {
     $post = null;
 }
@@ -14,14 +13,13 @@ if (!$post) {
     http_response_code(404);
     $page_title = 'Not found — ' . SITE_NAME;
     require __DIR__ . '/includes/header.php';
-    echo '<section class="container"><div class="empty-state"><div class="empty-emoji">🔍</div>'
+    echo '<section class="container"><div class="empty-state"><div class="empty-ico">' . icon('compass', 34) . '</div>'
        . '<h2>Post not found</h2><p>The article you are looking for doesn’t exist or was moved.</p>'
-       . '<a class="btn btn-primary" href="index.php">Back to home</a></div></section>';
+       . '<a class="btn btn-primary" href="index.php">Back to home ' . icon('arrow-right', 17) . '</a></div></section>';
     require __DIR__ . '/includes/footer.php';
     exit;
 }
 
-// Related posts (share a tag), fallback to most recent.
 $all = published_posts();
 $related = [];
 foreach ($all as $p) {
@@ -42,11 +40,11 @@ require __DIR__ . '/includes/header.php';
   <div class="reading-progress" id="readProgress" aria-hidden="true"></div>
 
   <header class="article-head container-narrow">
-    <a class="back-link" href="index.php">← All articles</a>
+    <a class="back-link" href="index.php"><?= icon('arrow-left', 16) ?> All articles</a>
     <?php if (!empty($post['tags'])): ?>
       <div class="article-tags">
         <?php foreach ($post['tags'] as $t): ?>
-          <a class="chip" href="index.php?tag=<?= urlencode($t) ?>"><?= e($t) ?></a>
+          <a class="chip" href="index.php?tag=<?= urlencode($t) ?>"><?= icon('tag', 13) ?> <?= e($t) ?></a>
         <?php endforeach; ?>
       </div>
     <?php endif; ?>
@@ -56,18 +54,22 @@ require __DIR__ . '/includes/header.php';
       <div>
         <div class="article-author"><?= e(OWNER_NAME) ?></div>
         <div class="post-meta">
-          <span><?= e(fmt_date($post['created'], 'F j, Y')) ?></span><span class="dot">·</span>
-          <span><?= e(reading_time($post['content'] ?? '')) ?></span>
-          <?php if (empty($post['published'])): ?><span class="dot">·</span><span class="badge-draft">Draft</span><?php endif; ?>
+          <span><?= icon('calendar', 14) ?> <?= e(fmt_date($post['created'], 'F j, Y')) ?></span>
+          <span><?= icon('clock', 14) ?> <?= e(reading_time($post['content'] ?? '')) ?></span>
+          <?php if (empty($post['published'])): ?><span class="badge-draft"><?= icon('eye-off', 13) ?> Draft</span><?php endif; ?>
         </div>
       </div>
     </div>
   </header>
 
   <?php if (!empty($post['cover'])): ?>
-    <figure class="article-cover container-wide">
+    <figure class="article-cover container-wide reveal">
       <img src="<?= e($post['cover']) ?>" alt="<?= e($post['title']) ?>">
     </figure>
+  <?php else: ?>
+    <div class="article-cover container-wide reveal">
+      <div class="cover-gradient" style="background:<?= e(gradient_for($post['slug'])) ?>"></div>
+    </div>
   <?php endif; ?>
 
   <div class="article-body container-narrow prose">
@@ -75,21 +77,29 @@ require __DIR__ . '/includes/header.php';
   </div>
 
   <footer class="article-foot container-narrow">
-    <?php if (is_logged_in()): ?>
-      <a class="btn btn-ghost btn-sm" href="admin/edit.php?id=<?= urlencode($post['id']) ?>">✎ Edit this post</a>
-    <?php endif; ?>
-    <button class="btn btn-ghost btn-sm" type="button" data-share
-            data-title="<?= e($post['title']) ?>">↗ Share</button>
+    <div class="foot-share">
+      <span class="foot-label">Enjoyed this?</span>
+      <button class="btn btn-ghost btn-sm" type="button" data-share data-title="<?= e($post['title']) ?>"><?= icon('share', 16) ?> Share</button>
+      <?php if (is_logged_in()): ?>
+        <a class="btn btn-ghost btn-sm" href="admin/edit.php?id=<?= urlencode($post['id']) ?>"><?= icon('edit', 16) ?> Edit</a>
+      <?php endif; ?>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="index.php"><?= icon('arrow-left', 16) ?> Back to all</a>
   </footer>
 </article>
 
 <?php if ($related): ?>
 <section class="container related">
-  <h2 class="section-title">Keep reading</h2>
+  <div class="section-head reveal">
+    <div>
+      <span class="kicker"><?= icon('book', 14) ?> More to read</span>
+      <h2 class="section-title">Keep reading</h2>
+    </div>
+  </div>
   <div class="post-grid">
-    <?php foreach ($related as $p):
+    <?php foreach ($related as $n => $p):
         $href = 'post.php?slug=' . urlencode($p['slug']); ?>
-      <article class="post-card">
+      <article class="post-card reveal" data-tilt>
         <a class="card-link" href="<?= $href ?>" aria-label="<?= e($p['title']) ?>"></a>
         <div class="card-media">
           <?php if (!empty($p['cover'])): ?>
@@ -97,11 +107,15 @@ require __DIR__ . '/includes/header.php';
           <?php else: ?>
             <div class="media-fallback" style="background:<?= e(gradient_for($p['slug'])) ?>"></div>
           <?php endif; ?>
+          <span class="card-num"><?= sprintf('%02d', $n + 1) ?></span>
         </div>
         <div class="card-body">
           <?php if (!empty($p['tags'][0])): ?><span class="kicker"><?= e($p['tags'][0]) ?></span><?php endif; ?>
           <h3 class="card-title"><?= e($p['title']) ?></h3>
-          <div class="post-meta"><span><?= e(fmt_date($p['created'])) ?></span></div>
+          <div class="card-foot">
+            <span class="post-meta"><span><?= icon('calendar', 13) ?> <?= e(fmt_date($p['created'])) ?></span></span>
+            <span class="card-arrow"><?= icon('arrow-up-right', 18) ?></span>
+          </div>
         </div>
       </article>
     <?php endforeach; ?>
