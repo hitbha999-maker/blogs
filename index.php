@@ -28,8 +28,8 @@ require __DIR__ . '/includes/header.php';
     <span class="orb orb-1"></span>
     <span class="orb orb-2"></span>
     <span class="orb orb-3"></span>
-    <div class="hero-grid"></div>
     <div class="hero-spot"></div>
+    <div class="hero-veil"></div>
   </div>
 
   <div class="container hero-inner">
@@ -104,7 +104,9 @@ require __DIR__ . '/includes/header.php';
         <?php if (!empty($featured['cover'])): ?>
           <img src="<?= e($featured['cover']) ?>" alt="" loading="eager">
         <?php else: ?>
-          <div class="media-fallback" style="background:<?= e(gradient_for($featured['slug'])) ?>"></div>
+          <div class="media-fallback" style="background:<?= e(gradient_for($featured['slug'])) ?>">
+            <span class="media-mono"><?= e(strtoupper(substr($featured['title'], 0, 1))) ?></span>
+          </div>
         <?php endif; ?>
         <span class="feature-badge"><?= icon('star', 13) ?> Featured</span>
       </div>
@@ -132,7 +134,9 @@ require __DIR__ . '/includes/header.php';
             <?php if (!empty($p['cover'])): ?>
               <img src="<?= e($p['cover']) ?>" alt="" loading="lazy">
             <?php else: ?>
-              <div class="media-fallback" style="background:<?= e(gradient_for($p['slug'])) ?>"></div>
+              <div class="media-fallback" style="background:<?= e(gradient_for($p['slug'])) ?>">
+                <span class="media-mono"><?= e(strtoupper(substr($p['title'], 0, 1))) ?></span>
+              </div>
             <?php endif; ?>
             <span class="card-num"><?= sprintf('%02d', $n + 1) ?></span>
           </div>

@@ -44,6 +44,7 @@ $body_class = $body_class ?? '';
 </head>
 <body class="<?= e($body_class) ?>">
 <a class="skip-link" href="#main">Skip to content</a>
+<div class="page-ambient" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 

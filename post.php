@@ -67,9 +67,7 @@ require __DIR__ . '/includes/header.php';
       <img src="<?= e($post['cover']) ?>" alt="<?= e($post['title']) ?>">
     </figure>
   <?php else: ?>
-    <div class="article-cover container-wide reveal">
-      <div class="cover-gradient" style="background:<?= e(gradient_for($post['slug'])) ?>"></div>
-    </div>
+    <div class="container-narrow"><div class="article-rule reveal"><span style="background:<?= e(gradient_for($post['slug'])) ?>"></span></div></div>
   <?php endif; ?>
 
   <div class="article-body container-narrow prose">
@@ -105,7 +103,9 @@ require __DIR__ . '/includes/header.php';
           <?php if (!empty($p['cover'])): ?>
             <img src="<?= e($p['cover']) ?>" alt="" loading="lazy">
           <?php else: ?>
-            <div class="media-fallback" style="background:<?= e(gradient_for($p['slug'])) ?>"></div>
+            <div class="media-fallback" style="background:<?= e(gradient_for($p['slug'])) ?>">
+              <span class="media-mono"><?= e(strtoupper(substr($p['title'], 0, 1))) ?></span>
+            </div>
           <?php endif; ?>
           <span class="card-num"><?= sprintf('%02d', $n + 1) ?></span>
         </div>
