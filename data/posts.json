@@ -1,0 +1,47 @@
+[
+    {
+        "id": "pseed0000001",
+        "slug": "welcome-to-lumen",
+        "title": "Welcome to Lumen",
+        "excerpt": "A quiet home for your writing — fast, elegant, and entirely yours. Here is how to make it your own.",
+        "content": "<p>Lumen is a lightweight, single-author blog built for people who care about how their words look. No database to configure, no build step, no clutter — just clean pages that load fast and read beautifully in both light and dark.</p><h2>Everything you need, nothing you don't</h2><p>Write in the editor, add a cover image, tag your post, and hit publish. Your article appears on the homepage instantly. Drafts stay private until you're ready.</p><blockquote>Good design is as little design as possible.</blockquote><h2>Make it yours</h2><p>Open <code>includes/config.php</code> to change the site name, tagline, and your login password. Everything else — the colors, the typography, the layout — is yours to keep or tweak.</p><p>Ready to write? Sign in as the owner and create your first post.</p>",
+        "cover": "",
+        "tags": [
+            "Welcome",
+            "Guide"
+        ],
+        "published": true,
+        "created": "2026-08-20 09:30:00",
+        "updated": "2026-08-20 09:30:00"
+    },
+    {
+        "id": "pseed0000002",
+        "slug": "the-art-of-slow-mornings",
+        "title": "The Art of Slow Mornings",
+        "excerpt": "Why the first hour of the day deserves your full, unhurried attention — and how to protect it.",
+        "content": "<p>There is a particular kind of luxury that costs nothing: a morning that belongs entirely to you. Before the notifications, before the meetings, before the world asks anything of you.</p><h2>Begin before the noise</h2><p>The first hour sets the temperature for everything that follows. A slow morning is not about doing more — it is about doing one thing with attention.</p><ul><li>Leave your phone in another room</li><li>Make something warm to drink</li><li>Write three sentences by hand</li></ul><h2>Protecting the quiet</h2><p>The hardest part is not building the ritual — it is defending it. Say no to the early call. Let the inbox wait. The morning will reward you for it.</p>",
+        "cover": "",
+        "tags": [
+            "Life",
+            "Essays"
+        ],
+        "published": true,
+        "created": "2026-08-18 07:15:00",
+        "updated": "2026-08-18 07:15:00"
+    },
+    {
+        "id": "pseed0000003",
+        "slug": "designing-with-restraint",
+        "title": "Designing with Restraint",
+        "excerpt": "The most expensive-looking interfaces are often the ones that removed the most. A short note on restraint.",
+        "content": "<p>Restraint is the quietest form of confidence. When everything on the page earns its place, the result feels calm, deliberate, and — somehow — expensive.</p><h2>Subtract until it breaks</h2><p>Start with more than you need, then remove elements one by one. The moment the design stops working, you have found the edge. Step back one notch and stop.</p><h2>Let type do the work</h2><p>A single beautiful typeface, generous spacing, and a clear hierarchy will outperform any amount of decoration. Trust the words.</p><blockquote>Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.</blockquote><p>That is the whole discipline: fewer things, better made.</p>",
+        "cover": "",
+        "tags": [
+            "Design",
+            "Notes"
+        ],
+        "published": true,
+        "created": "2026-08-15 14:00:00",
+        "updated": "2026-08-15 14:00:00"
+    }
+]

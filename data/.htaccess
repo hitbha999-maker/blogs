@@ -1,0 +1,7 @@
+# Block all direct web access to the data folder (posts.json lives here).
+Require all denied
+# Fallback for Apache < 2.4
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

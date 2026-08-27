@@ -1,0 +1,10 @@
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Uploaded images (keep the folder, ignore the uploads themselves)
+assets/uploads/*
+!assets/uploads/index.html
