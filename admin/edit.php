@@ -206,5 +206,5 @@ require __DIR__ . '/../includes/header.php';
   </form>
 </section>
 
-<script src="../assets/js/editor.js"></script>
+<script src="../assets/js/editor.js?v=<?= @filemtime(__DIR__ . '/../assets/js/editor.js') ?: '1' ?>"></script>
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -38,6 +38,6 @@
 
 <button class="to-top" id="toTop" type="button" aria-label="Back to top"><?= icon('arrow-up', 20) ?></button>
 
-<script src="<?= $base ?>assets/js/main.js"></script>
+<script src="<?= $base ?>assets/js/main.js?v=<?= @filemtime(__DIR__ . '/../assets/js/main.js') ?: '1' ?>"></script>
 </body>
 </html>
