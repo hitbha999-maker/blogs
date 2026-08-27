@@ -1,0 +1,2 @@
+# blogs
+for blogs
